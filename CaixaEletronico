@@ -1,0 +1,98 @@
+Algoritmo "CaixaEletronico"
+
+Var
+   // Variaveis globais
+   saldo: real
+   opcao: inteiro
+   valor: real
+
+// ==========================================
+// PROCEDIMENTO 1: Não retorna valor. Apenas exibe dados.
+// ==========================================
+Procedimento consultarSaldo()
+Inicio
+   escreval("----------------------------------")
+   escreval("Seu saldo atual é: R$ ", saldo)
+   escreval("----------------------------------")
+FimProcedimento
+
+// ==========================================
+// PROCEDIMENTO 2: Não retorna valor. Apenas altera a variável global.
+// ==========================================
+Procedimento depositar()
+Inicio
+   escreval("Digite o valor para depósito: R$ ")
+   leia(valor)
+   se valor > 0 entao
+      saldo <- saldo + valor
+      escreval("Depósito de R$ ", valor, " realizado com sucesso!")
+   senao
+      escreval("Valor inválido para depósito.")
+   fimse
+FimProcedimento
+
+// ==========================================
+// FUNÇÃO: Recebe parâmetros (argila) e RETORNA um valor (vaso pronto).
+// ==========================================
+Funcao processarSaque(saldoAtual, valorDesejado: real): real
+Var
+   novoSaldo: real
+Inicio
+   se valorDesejado > saldoAtual entao
+      escreval("Operação negada: Saldo insuficiente!")
+      // A máquina devolve o saldo
+      Retorne saldoAtual
+   senao
+      se valorDesejado > 0 entao
+         novoSaldo <- saldoAtual - valorDesejado
+         escreval("Saque de R$ ", valorDesejado, " realizado com sucesso!")
+         // A máquina devolve o novo valor calculado
+         Retorne novoSaldo
+      senao
+         escreval("Valor inválido para saque.")
+         Retorne saldoAtual
+      fimse
+   fimse
+FimFuncao
+
+// ==========================================
+// BLOCO PRINCIPAL
+// ==========================================
+Inicio
+   // Regra de negócio inicial
+   saldo <- 1000.00
+
+   // Loop com verificação no fim (garante que o menu rode pelo menos uma vez)
+   repita
+      escreval("")
+      escreval("=== MENU PRINCIPAL ===")
+      escreval("1 - Consultar Saldo")
+      escreval("2 - Depositar")
+      escreval("3 - Sacar")
+      escreval("0 - Sair")
+      escreva("Escolha uma operação: ")
+      leia(opcao)
+
+      escreval("")
+
+      // O menu principal apenas chama as funções, sem lógicas matemáticas soltas
+      escolha opcao
+         caso 1
+            consultarSaldo()
+         caso 2
+            depositar()
+         caso 3
+            escreval("Digite o valor para saque: R$ ")
+            leia(valor)
+            // Aqui aplicamos o conceito da FUNÇÃO!
+            // O valor retornado substitui o que estava na variável 'saldo'
+            saldo <- processarSaque(saldo, valor)
+         caso 0
+            escreval("Encerrando...")
+         outrocaso
+            escreval("Opção inválida! Tente novamente.")
+      fimescolha
+
+   ate opcao = 0
+
+Fimalgoritmo
